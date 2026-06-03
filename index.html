@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الشرف  </title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-base: #080810;
+    --bg-card: #0f0f1a;
+    --bg-card2: #13131f;
+    --border-subtle: rgba(255,255,255,0.06);
+    --gold: #f5c842;
+    --gold-glow: rgba(245,200,66,0.35);
+    --purple: #a855f7;
+    --purple-glow: rgba(168,85,247,0.3);
+    --blue: #3b82f6;
+    --blue-glow: rgba(59,130,246,0.3);
+    --amber: #f59e0b;
+    --amber-glow: rgba(245,158,11,0.25);
+    --text-primary: #f0f0f8;
+    --text-secondary: #9090a8;
+    --text-muted: #606080;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Starfield ── */
+  #stars {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 20% 50%, rgba(168,85,247,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(59,130,246,0.05) 0%, transparent 60%);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 100px 20px 80px;
+    background: linear-gradient(180deg, rgba(168,85,247,0.08) 0%, transparent 100%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(168,85,247,0.15);
+    border: 1px solid rgba(168,85,247,0.4);
+    color: var(--purple);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #fff 30%, var(--gold) 70%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 40px;
+  }
+  .hero-divider {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section {
+    position: relative; z-index: 1;
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+  .tag-gold { background: rgba(245,200,66,0.12); color: var(--gold); border: 1px solid rgba(245,200,66,0.3); }
+  .tag-blue { background: rgba(59,130,246,0.12); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+  .tag-amber { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+
+  .section-header h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    font-weight: 900;
+    margin-bottom: 14px;
+  }
+  .section-header p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTION FULL-WIDTH WRAPPER ── */
+  .section-full {
+    padding: 80px 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .section-full > section { padding-top: 0; padding-bottom: 0; }
+
+  /* ══════════════════════════════
+     SECTION 1 — TOP 6
+  ══════════════════════════════ */
+  .s1-bg { background: linear-gradient(180deg, rgba(245,200,66,0.03) 0%, transparent 100%); }
+
+  /* 1st place */
+  .first-place-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .card-first {
+    position: relative;
+    background: linear-gradient(145deg, #1a1510, #100d1a);
+    border: 1px solid rgba(245,200,66,0.5);
+    border-radius: 24px;
+    padding: 48px 56px;
+    text-align: center;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 0 60px rgba(245,200,66,0.15), 0 0 120px rgba(168,85,247,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+    animation: shimmer-border 3s ease-in-out infinite;
+  }
+  @keyframes shimmer-border {
+    0%,100% { box-shadow: 0 0 40px var(--gold-glow), 0 0 80px rgba(168,85,247,0.06); }
+    50%      { box-shadow: 0 0 80px var(--gold-glow), 0 0 120px rgba(168,85,247,0.14); }
+  }
+  .trophy-float {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: float 2.8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  .rank-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--gold), #e8a400);
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .card-first .name {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+  }
+  .pill-gold { background: rgba(245,200,66,0.15); color: var(--gold); border: 1px solid rgba(245,200,66,0.35); }
+  .pill-purple { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.35); }
+  .pill-blue { background: rgba(59,130,246,0.15); color: var(--blue); border: 1px solid rgba(59,130,246,0.35); }
+
+  /* Grid 5 */
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+  }
+  .card-top {
+    background: var(--bg-card);
+    border: 1px solid rgba(245,200,66,0.18);
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-top::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--purple), transparent);
+  }
+  .card-top:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(245,200,66,0.12); }
+  .rank-num {
+    font-size: 0.7rem; font-weight: 800; color: var(--text-muted);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .card-top .name {
+    font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin-bottom: 14px;
+  }
+
+  /* ══════════════════════════════
+     SECTION 2 — RISING STARS
+  ══════════════════════════════ */
+  .s2-bg { background: linear-gradient(180deg, rgba(59,130,246,0.03) 0%, transparent 100%); }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .card-rising {
+    background: var(--bg-card);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 20px;
+    padding: 36px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .card-rising::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  }
+  .card-rising:hover { transform: translateY(-6px); box-shadow: 0 20px 48px var(--blue-glow); }
+  .card-rising .icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+  .card-rising .name { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 16px; }
+  .pill-blue2 { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
+
+  /* ══════════════════════════════
+     SECTION 3 — AI SUSPECTED
+  ══════════════════════════════ */
+  .s3-bg { background: linear-gradient(180deg, rgba(245,158,11,0.03) 0%, transparent 100%); }
+
+  .warning-box {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .warning-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .warning-box p { font-size: 0.95rem; color: #d4a855; line-height: 1.8; }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .ai-item {
+    background: var(--bg-card2);
+    border: 1px solid rgba(245,158,11,0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background .2s, border-color .2s;
+  }
+  .ai-item:hover { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.28); }
+  .ai-num {
+    min-width: 28px; height: 28px;
+    background: rgba(245,158,11,0.12);
+    color: var(--amber);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.68rem; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .ai-name { font-size: 0.88rem; font-weight: 600; color: #c0a060; line-height: 1.3; }
+  .ai-warn { font-size: 0.75rem; margin-right: auto; }
+
+  /* ══════════════════════════════
+     FOOTER / CTA
+  ══════════════════════════════ */
+  .footer-section {
+    border-top: 1px solid var(--border-subtle);
+    padding: 100px 20px;
+    text-align: center;
+    position: relative; z-index: 1;
+    background: radial-gradient(ellipse at 50% 100%, rgba(168,85,247,0.07) 0%, transparent 70%);
+  }
+  .footer-section .big-text {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 700;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+  .footer-section .big-text span { color: var(--gold); }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--purple), #7c3aed);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 18px 48px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 0 0 0 rgba(168,85,247,0.5);
+    animation: pulse-btn 2.4s ease-in-out infinite;
+    transition: transform .2s;
+    text-decoration: none;
+  }
+  .cta-btn:hover { transform: scale(1.05); }
+  @keyframes pulse-btn {
+    0%,100% { box-shadow: 0 0 0 0 rgba(168,85,247,0.5); }
+    50%      { box-shadow: 0 0 0 18px rgba(168,85,247,0); }
+  }
+
+  .footer-meta {
+    margin-top: 48px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* ── Separator ornament ── */
+  .ornament {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    letter-spacing: 8px;
+    margin: 0 auto;
+    padding: 24px 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .grid-5 { grid-template-columns: 1fr 1fr; }
+    .ai-grid { grid-template-columns: 1fr 1fr; }
+    .warning-box { flex-direction: column; }
+    .card-first { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <div class="hero-badge"> Hall of Fame</div>
+  <h1> لوحة الشرف   🏆</h1>
+  <p>نتائج التقييم التمهيدي: التميز البشري، المحاولات الواعدة، وكشف كواليس الـ AI.</p>
+  <div class="hero-divider"></div>
+</header>
+
+<!-- ═══════════════ SECTION 1 ═══════════════ -->
+<div class="section-full s1-bg">
+<section>
+  <div class="section-header">
+    <div class="section-tag tag-gold">الفئة الأولى</div>
+    <h2>🥇 فرسان المجهود البشري والإبداعي</h2>
+    <p>دول اللي طلعوا أفكار من دماغهم وبذلوا مجهود حقيقي في الكتابة والتحليل ودرجاتهم ممتازة في التلات تخصصات: الاستراتيجي، والمحلل، والمبدع.</p>
+  </div>
+
+  <!-- 1st Place -->
+  <div class="first-place-wrap">
+    <div class="card-first">
+      <span class="trophy-float">🏆</span>
+      <div class="rank-badge">★ المركز الأول ★</div>
+      <div class="name">Dina Nassef</div>
+      <div class="badge-row">
+        <span class="pill pill-gold">عقلية متكاملة (Full-Stack) 🌟</span>
+        <span class="pill pill-purple">100% Human Effort 🧠</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ranks 2–6 -->
+  <div class="grid-5">
+    <div class="card-top">
+      <div class="rank-num">المركز الثاني</div>
+      <div class="name">ريهام إبراهيم عبد التواب</div>
+      <div class="badge-row">
+        <span class="pill pill-gold">Full-Stack 🌟</span>
+        <span class="pill pill-purple">100% Human 🧠</span>
+      </div>
+    </div>
+    <div class="card-top">
+      <div class="rank-num">المركز الثالث</div>
+      <div class="name">منال عبد العزيز</div>
+      <div class="badge-row">
+        <span class="pill pill-gold">Full-Stack 🌟</span>
+        <span class="pill pill-purple">100% Human 🧠</span>
+      </div>
+    </div>
+    <div class="card-top">
+      <div class="rank-num">المركز الرابع</div>
+      <div class="name">Kareman Abo Elfotoh Mohamed</div>
+      <div class="badge-row">
+        <span class="pill pill-gold">Full-Stack 🌟</span>
+        <span class="pill pill-purple">100% Human 🧠</span>
+      </div>
+    </div>
+    <div class="card-top">
+      <div class="rank-num">المركز الخامس</div>
+      <div class="name">علاء كامل محمد حسين</div>
+      <div class="badge-row">
+        <span class="pill pill-gold">Full-Stack 🌟</span>
+        <span class="pill pill-purple">100% Human 🧠</span>
+      </div>
+    </div>
+    <div class="card-top">
+      <div class="rank-num">المركز السادس</div>
+      <div class="name">محمد جمال محمد علي</div>
+      <div class="badge-row">
+        <span class="pill pill-gold">Full-Stack 🌟</span>
+        <span class="pill pill-purple">100% Human 🧠</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="ornament">· · · ✦ · · ·</div>
+
+<!-- ═══════════════ SECTION 2 ═══════════════ -->
+<div class="section-full s2-bg">
+<section>
+  <div class="section-header">
+    <div class="section-tag tag-blue">الفئة الثانية</div>
+    <h2>🚀 عقليات حاولت ولها مستقبل واعد</h2>
+    <p>دول بذلوا مجهود حقيقي في محاولة الإجابة بشكل صحيح، ونقاط قوتهم واضحة، ونتنبأ لهم بمستقبل قوي جداً في المجال.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card-rising">
+      <span class="icon">🌱</span>
+      <div class="name">أحمد محمد</div>
+      <div class="badge-row" style="justify-content:center">
+        <span class="pill pill-blue2">مستقبل واعد 📈</span>
+      </div>
+    </div>
+    <div class="card-rising">
+      <span class="icon">🌱</span>
+      <div class="name">أحمد</div>
+      <div class="badge-row" style="justify-content:center">
+        <span class="pill pill-blue2">مستقبل واعد 📈</span>
+      </div>
+    </div>
+    <div class="card-rising">
+      <span class="icon">🌱</span>
+      <div class="name">منة دراز</div>
+      <div class="badge-row" style="justify-content:center">
+        <span class="pill pill-blue2">مستقبل واعد 📈</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="ornament">· · · ✦ · · ·</div>
+
+<!-- ═══════════════ SECTION 3 ═══════════════ -->
+<div class="section-full s3-bg">
+<section>
+  <div class="section-header">
+    <div class="section-tag tag-amber">الفئة الثالثة</div>
+    <h2>⚠️ رصد  إجابات معتمدة على الـ AI</h2>
+  </div>
+
+  <div class="warning-box">
+    <span class="warning-icon">⚠️</span>
+    <p>الاسماء دي طلعناها عشان اجاباتهم مترتبة بزيادة ومكتوبة في نقط او متصاغة بطريقة طويلة واحترافية اوي شبه كلام الذكاء الاصطناعي وكمان عشان اخدوا وقت قليل جدا في حل الاختبار ميمشيش خالص مع طول الاجابات دي الهدف من الاختبار اننا نعرف تفكيرك الحقيقي مش شطارتك في النسخ واللزق.</p>
+  </div>
+
+  <div class="ai-grid" id="aiGrid"></div>
+</section>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer-section">
+  <p class="big-text">
+    التقييم ده كان مجرد <span>تسخين</span>.. المنافسة الحقيقية هتبدأ مع <span>أول محاضرة</span>. استعدوا
+  </p>
+  <button class="cta-btn" onclick="alert('يلا نبدأ! 🚀')">جاهزين للانطلاق؟ 🚀</button>
+  <div class="footer-meta"> Hall of Fame · 2026</div>
+</footer>
+
+<script>
+  // ── Stars ──
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const el = document.getElementById('stars');
+  el.appendChild(canvas);
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  const stars = Array.from({length: 120}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.2 + 0.2,
+    a: Math.random(),
+    speed: Math.random() * 0.004 + 0.001
+  }));
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.a += s.speed;
+      const alpha = (Math.sin(s.a) + 1) / 2 * 0.5 + 0.05;
+      ctx.beginPath();
+      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200,200,255,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+
+  // ── AI Grid ──
+  const names = [
+    'Omnia Samir','محمد سعد محمد','أحمد نبيل','Rana Mohammed Shokry Elsharkawy',
+    'محمد مجدي','أحمد محمد محمد سليم','عبدالرحمن عمرو','إبراهيم مصطفى أحمد إبراهيم',
+    'Hussam Mansur','أحمد علي حنفي','بطرس ميلاد إلياس','علياء عبدالله عبدالوهاب',
+    'رافت خلاف أبوالوفا','نانيس يحيى إبراهيم','Abdelrhman Rafaat','منة الله طه السيد',
+    'Hagar Mostafa Mohamed Moawad','Shorouk Mohamed','خالد شريف أحمد',
+    'أحمد محمد أبوالعلا أحمد','مريم محمد مصطفى','عائشة سيد','آية سمير محمد',
+    'Islam Nassef','Asmaa Gamal Bakry'
+  ];
+  const grid = document.getElementById('aiGrid');
+  names.forEach((n, i) => {
+    grid.innerHTML += `
+      <div class="ai-item">
+        <div class="ai-num">${i+1}</div>
+        <div class="ai-name">${n}</div>
+        <span class="ai-warn">⚠️</span>
+      </div>`;
+  });
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card-first, .card-top, .card-rising, .ai-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
